@@ -115,6 +115,7 @@ let () =
         Mutex.unlock log_mutex
       ) fmt
   in
+  let mutex = Mutex.create () in
   let t0 = Unix.time () in
   let eta = ref 0 in
   let check i =
@@ -162,7 +163,7 @@ let () =
         (
           (* log "\nFound %s / %s: %.02f%% (%d / %d)\n" fs ft (100. *. d) k n *)
           log "\nFound %.02f%% similarity (distance: %d / length: %d):\n- %s\n- %s\n" (100. *. d) k n fs ft;
-          if !summary then found := (d,k,n,fs,ft) :: !found
+          if !summary then Mutex.protect mutex (fun () -> found := (d,k,n,fs,ft) :: !found)
         )
 
   in
