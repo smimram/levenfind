@@ -32,13 +32,13 @@ module String = struct
   include String
 
   (** Compute the Levenshtein distance of two strings. If it is at least [limit], return [limit]. *)
-  (* See https://en.wikipedia.org/wiki/Damerau%E2%80%93Levenshtein_distance *)
+  (* See https://en.wikipedia.org/wiki/Levenshtein_distance *)
   let levenstein ?(limit=max_int) s t =
     let m = String.length s in
     let n = String.length t in
     (* Compute next row d from previous row d'. *)
     let rec aux d' d i =
-      if i > m then d'.(n) else
+      if i > m then min limit d'.(n) else
         (
           d.(0) <- i;
           (* minimum over the row *)
