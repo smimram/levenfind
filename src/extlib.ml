@@ -3,7 +3,7 @@ let[@inline] min3 (x:int) (y:int) (z:int) = min (min x y) z
 module List = struct
   include List
   
-  (** Compute the Levenstein distance of two lists. *)
+  (** Compute the Levenshtein distance of two lists. *)
   let levenstein s t =
     let n = List.length t in
     let rec aux d' d s i =
@@ -22,7 +22,7 @@ module List = struct
     let d = Array.make (n+1) 0 in
     aux d' d s 1
 
-  (** All ordered pairs. *)
+  (** All pairs of elements, each pair listed once, in list order. *)
   let rec pairs = function
     | x::l -> (List.map (fun y -> (x,y)) l)@(pairs l)
     | [] -> []
@@ -31,7 +31,7 @@ end
 module String = struct
   include String
 
-  (** Compute the Levenstein distance of two strings. *)
+  (** Compute the Levenshtein distance of two strings. If it is at least [limit], return [limit]. *)
   (* See https://en.wikipedia.org/wiki/Damerau%E2%80%93Levenshtein_distance *)
   let levenstein ?(limit=max_int) s t =
     let m = String.length s in

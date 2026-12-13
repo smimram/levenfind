@@ -53,28 +53,28 @@ let () =
   let set_distance d =
     distance :=
       match String.lowercase_ascii d with
-      | "l" | "levenstein" -> `Levenstein
-      | "osa" | "dl" | "damerau-levenstein" -> `OSA
+      | "l" | "levenstein" | "levenshtein" -> `Levenstein
+      | "osa" | "dl" | "damerau-levenstein" | "damerau-levenshtein" -> `OSA
       | d -> Printf.printf "Unknown distance: %s\n%!" d; exit 1
   in
   Arg.parse
     (Arg.align
        [
-         "--distance", Arg.String set_distance, Printf.sprintf " Distance to use. Default is `OSA` which takes in account transpositions, `Levenstein` (without transpositions) is also available.";
+         "--distance", Arg.String set_distance, " Distance to use: `OSA` (default), which takes transpositions into account, or `Levenshtein`, which does not.";
          "--extension", Arg.String (fun ext -> extensions := ext :: !extensions), " Consider only files with given extension.";
-         "--exclude", Arg.String (fun e -> exclude := Str.regexp (e^"$") :: !exclude), " Exclude files whose name match the given regular expression.";
-         "--filename", Arg.Set filename, " Only compare file with the same name.";
+         "--exclude", Arg.String (fun e -> exclude := Str.regexp (e^"$") :: !exclude), " Exclude files whose name matches the given regular expression.";
+         "--filename", Arg.Set filename, " Only compare files with the same name.";
          "--lines", Arg.Set lines, " Compare lines instead of characters (faster but less precise).";
          "--log", Arg.Set_string log_file, " Save output in given log file.";
          "--non-recursive", Arg.Unit (fun () -> recursive := false), " Do not recurse into folders.";
-         "--parallelism", Arg.Set_int domains, " Number of threads to be run concurrently.";
-         "--quiet", Arg.Unit (fun () -> verbosity := Quiet), " Do not display warnings.";
-         "--same-name", Arg.Set same_name, " Only compare file with same name.";
-         "--size", Arg.Set_int max_file_size, Printf.sprintf " Maximum file size in octets (default: %d)." !max_file_size;
-         "--threshold", Arg.Float (fun x -> threshold := x /. 100.), (Printf.sprintf " Threshold above which matching files are displayed (between 0 and 100%%, default is %.00f%%)." (!threshold *. 100.));
-         "--summary", Arg.Set summary, " Show summary in the end (sorted by distance).";
+         "--parallelism", Arg.Set_int domains, " Number of threads to run in parallel.";
+         "--quiet", Arg.Unit (fun () -> verbosity := Quiet), " Do not display progress messages.";
+         "--same-name", Arg.Set same_name, " Only compare files with the same name.";
+         "--size", Arg.Set_int max_file_size, Printf.sprintf " Maximum file size in bytes (default: %d)." !max_file_size;
+         "--threshold", Arg.Float (fun x -> threshold := x /. 100.), (Printf.sprintf " Similarity threshold (between 0 and 100%%) above which pairs of files are reported (default: %.0f%%)." (!threshold *. 100.));
+         "--summary", Arg.Set summary, " Show a summary at the end, sorted by similarity.";
          "--verbose", Arg.Unit (fun () -> verbosity := Verbose), " Display more messages.";
-    ]) (fun s -> directories := s :: !directories) "levenfind [options] [directory]";
+    ]) (fun s -> directories := s :: !directories) "levenfind [options] [directory...]";
   let directories = if !directories = [] then ["."] else !directories in
   let files = List.map (find_files ~recursive:!recursive) directories |> List.flatten in
   let files =
