@@ -177,14 +177,14 @@ let () =
       Domain.cpu_relax ()
     done
   in
-  let t = Sys.time () in
+  let t = Unix.gettimeofday () in
   if !domains = 1 then task () else
     (
       let domains = List.init num_domains (fun _ -> Domain.spawn task) in
       List.iter Domain.join domains;
     );
   log "\n";
-  log "Compared %d files in %.02f seconds.\n%!" (List.length files) (Sys.time () -. t);
+  log "Compared %d files in %.02f seconds.\n%!" (List.length files) (Unix.gettimeofday () -. t);
   if !summary then
     (
       let found = List.sort (fun x y -> compare y x) !found in

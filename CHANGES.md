@@ -5,6 +5,7 @@
 - Use stdlib's implementation of OSA by default.
 - Add `--summary` option.
 - Add `--same-name` option.
+- Report elapsed (wall-clock) time instead of CPU time.
 
 0.2.1 (2025-10-10)
 =====
