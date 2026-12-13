@@ -60,7 +60,7 @@ let () =
   Arg.parse
     (Arg.align
        [
-         "--distance", Arg.String set_distance, " Distance to use: `OSA` (default), which takes transpositions into account, or `Levenshtein`, which does not.";
+         "--distance", Arg.String set_distance, " Distance to use: `Levenshtein` (default), or `OSA`, which also takes transpositions into account.";
          "--extension", Arg.String (fun ext -> extensions := ext :: !extensions), " Consider only files with given extension.";
          "--exclude", Arg.String (fun e -> exclude := Str.regexp (e^"$") :: !exclude), " Exclude files whose name matches the given regular expression.";
          "--filename", Arg.Set filename, " Only compare files with the same name.";

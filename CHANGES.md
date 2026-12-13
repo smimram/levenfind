@@ -2,7 +2,7 @@
 =====
 
 - Much more memory efficient implementation.
-- Use stdlib's implementation of OSA by default.
+- Add `--distance` option to choose between Levenshtein (default) and OSA (stdlib's implementation, which takes transpositions into account).
 - Add `--summary` option.
 - Add `--same-name` option.
 - Report elapsed (wall-clock) time instead of CPU time.
