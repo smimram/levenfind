@@ -126,8 +126,12 @@ let () =
         if k = 0 then "???" else
           let t = int_of_float (Unix.time () -. t0) in
           let t = t * (kmax - k) / k in
-          let t = (9 * !eta + t) / 10 in
-          eta := t;
+          let t =
+            Mutex.protect mutex (fun () ->
+                let t = (9 * !eta + t) / 10 in
+                eta := t;
+                t)
+          in
           if t >= 3600 then
             let t = t / 60 in
             Printf.sprintf "%dh%02d" (t / 60) (t mod 60)
