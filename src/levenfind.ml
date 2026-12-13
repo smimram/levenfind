@@ -37,7 +37,7 @@ let log_file = ref ""
 let filename = ref false
 let summary = ref false
 let found = ref []
-let distance = ref `OSA
+let distance = ref `Levenstein
 let same_name = ref false
 
 let rec find_files ?(recursive=false) dir =
